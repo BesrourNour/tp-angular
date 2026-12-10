@@ -1,11 +1,14 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { computed, signal,Service } from '@angular/core';
 import { Cv } from '../models/cv';
 
-@Injectable({
-  providedIn: 'root'
-})
+
+
+@Service()
 export class EmbaucheService {
 
+  // NOUVEAU : signal pour stocker les CV embauchés 
+  // readonly pour ne pas permettre la modification directe depuis l'extérieur du service
+  
   private readonly _hiredCvs = signal<Cv[]>([]);
 
   readonly hiredCvs = this._hiredCvs.asReadonly();
@@ -14,6 +17,7 @@ export class EmbaucheService {
 
   readonly toastMessage = signal<string | null>(null);
 
+  // variable pour stocker le timer du toast
   private toastTimer?: ReturnType<typeof setTimeout>;
 
   //  NOUVEAU : savoir si un CV est déjà embauché (sert au bouton dans cv-detail)

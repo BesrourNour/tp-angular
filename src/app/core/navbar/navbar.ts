@@ -14,8 +14,8 @@ export class Navbar {
     { path: '/ex2', label: 'TTC' },
     { path: '/cv', label: 'CvTech' },
     { path: '/mini-word', label: 'Mini Word' },
-   { path: '/rainbow', label: 'Arc-en-ciel' },
-     { path: '/todo', label: 'Todo' },
+    { path: '/rainbow', label: 'Arc-en-ciel' },
+    { path: '/todo', label: 'Todo' },
     { path: '/week-todo', label: 'WeekTodo' },
   ];
 }

@@ -11,7 +11,6 @@ import { EmbaucheService } from '../../../services/embauche.service';
 export class CvDetailComponent {
 
   cv = input<Cv | null>(null);
-
   private readonly embaucheService = inject(EmbaucheService);
 
   //  NOUVEAU : true si le CV affiché est déjà dans la liste des embauchés
@@ -20,7 +19,8 @@ export class CvDetailComponent {
     return !!c && this.embaucheService.isHired(c);
   });
 
-  // MODIFIÉ : plus d'alert, le bouton désactivé suffit
+ 
+  // le bouton désactivé si le CV est déjà embauché
   embaucher(): void {
     const selectedCv = this.cv();
     if (selectedCv) {
